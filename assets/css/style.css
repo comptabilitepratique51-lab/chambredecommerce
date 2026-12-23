@@ -447,3 +447,30 @@ mark{background:none;color:var(--gold)}
   body{font-size:12pt}
   .section{padding:1.2rem 0}
 }
+
+/* ============================================================
+   Sélecteur de langue FR / العربية / EN + arabe (RTL)
+   ============================================================ */
+.lang-switch{display:inline-flex;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px;gap:2px}
+.lang-btn{background:none;border:0;color:#cfe6d8;font-family:var(--font-head),"Noto Naskh Arabic",sans-serif;font-weight:700;font-size:.78rem;padding:.38rem .72rem;border-radius:999px;cursor:pointer;line-height:1;transition:.2s}
+.lang-btn:hover{color:#fff}
+.lang-btn.is-active{background:var(--gold);color:#1c1602}
+.lang-btn:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+
+html[lang="ar"] body{font-family:"Noto Naskh Arabic","Inter","Segoe UI",sans-serif;line-height:1.9}
+html[lang="ar"] :is(h1,h2,h3,h4,.brand-name,.btn,.eyebrow,.hero-kicker,.faq-q,.price-type,.stat-value,.main-nav a,.mobile-nav a,.field label,.quick-card strong,.footer-social a,.topbar-social a,.lang-btn){font-family:"Noto Kufi Arabic","Noto Naskh Arabic",sans-serif}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] h4{line-height:1.5}
+html[dir="rtl"] *{letter-spacing:normal!important}
+html[dir="rtl"] .faq-q{text-align:right}
+html[dir="rtl"] .about-badge{left:auto;right:-1.2rem}
+html[dir="rtl"] .hero-controls{right:auto;left:max(1.5rem,calc((100vw - var(--max))/2 + 1.5rem))}
+html[dir="rtl"] .hero-overlay{background:linear-gradient(-92deg,rgba(3,41,26,.94) 8%,rgba(3,41,26,.78) 46%,rgba(3,41,26,.28) 78%),linear-gradient(to top,rgba(3,41,26,.65),transparent 45%)}
+html[dir="rtl"] .step::before{left:auto;right:1.6rem}
+html[dir="rtl"] .institution-note{border-left:0;border-right:5px solid var(--gold);border-radius:var(--radius-s) 0 0 var(--radius-s)}
+html[dir="rtl"] .mission-band::after{right:auto;left:-70px}
+html[dir="rtl"] .page-hero::after{right:auto;left:-90px}
+html[dir="rtl"] .cta-band::before{left:auto;right:-70px}
+html[dir="rtl"] .engagement-card .big-num{right:auto;left:1.1rem}
+html[dir="rtl"] .agenda-item:hover{transform:translateX(-6px)}
+html[dir="rtl"] .service-card:hover .more svg,html[dir="rtl"] .news-body .more svg{transform:scaleX(-1)}
+html[dir="rtl"] .service-card:hover .more svg{transform:scaleX(-1) translateX(-4px)}
