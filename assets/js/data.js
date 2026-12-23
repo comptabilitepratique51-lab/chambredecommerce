@@ -1,120 +1,229 @@
 /* Données du site CCI Mitidja-Blida — modifiez ce fichier pour mettre à jour
-   les formations et les actualités affichées sur tout le site. */
+   les formations et les actualités affichées sur tout le site.
+   Versions FR / AR / EN : title_ar/title_en, desc_ar/desc_en, etc. */
 window.CCI_DATA = {
   formations: [
     {
       key: "form.f10",
       title: "Excel Avancé",
       titleAr: "دورة تكوينية حول Excel Avancé",
+      title_ar: "Excel المتقدم",
+      title_en: "Advanced Excel",
       category: "Numérique & Bureautique",
       duration: "3 jours",
+      duration_ar: "3 أيام",
+      duration_en: "3 days",
       schedule: "15 – 16 – 17 Novembre 2026",
+      schedule_ar: "15 – 16 – 17 نوفمبر 2026",
+      schedule_en: "15 – 16 – 17 November 2026",
       location: "BCRD – Université Blida 1",
+      location_ar: "BCRD – جامعة البليدة 1",
+      location_en: "BCRD – University of Blida 1",
       featured: true,
       desc: "Maîtrisez les outils avancés d'Excel pour aller plus loin dans votre productivité : fonctions avancées, tableaux croisés dynamiques, tableaux de bord et automatisation par macros.",
-      audience: ["Cadres et responsables de services", "Professionnels de la gestion et de l'analyse", "Toute personne souhaitant approfondir ses compétences sur Excel"]
+      desc_ar: "أتقنوا الأدوات المتقدمة في Excel لتعزيز إنتاجيتكم: الدوال المتقدمة، الجداول المحورية، لوحات القيادة والأتمتة بالماكرو.",
+      desc_en: "Master Excel's advanced tools to take your productivity further: advanced functions, pivot tables, dashboards and macro automation.",
+      audience: ["Cadres et responsables de services", "Professionnels de la gestion et de l'analyse", "Toute personne souhaitant approfondir ses compétences sur Excel"],
+      audience_ar: ["إطارات ومسؤولو مصالح", "مهنيو التسيير والتحليل", "كل من يرغب في تعميق مهاراته في Excel"],
+      audience_en: ["Managers and department heads", "Management and analysis professionals", "Anyone wishing to deepen their Excel skills"]
     },
     {
       key: "form.f1",
       title: "Intelligence artificielle et transformation digitale",
+      title_ar: "الذكاء الاصطناعي والتحول الرقمي",
+      title_en: "Artificial Intelligence & Digital Transformation",
       category: "Numérique & Bureautique",
       duration: "2 à 3 jours",
-      desc: "Comprendre les usages de l'IA générative en entreprise et amorcer sa transformation digitale : outils, méthodes et premiers cas d'application concrets."
+      duration_ar: "من يومين إلى 3 أيام",
+      duration_en: "2 to 3 days",
+      desc: "Comprendre les usages de l'IA générative en entreprise et amorcer sa transformation digitale : outils, méthodes et premiers cas d'application concrets.",
+      desc_ar: "فهم استعمالات الذكاء الاصطناعي التوليدي في المؤسسة وبدء التحول الرقمي: أدوات ومنهجيات وأولى التطبيقات العملية.",
+      desc_en: "Understand generative AI uses in business and kick-start your digital transformation: tools, methods and first concrete applications."
     },
     {
       key: "form.f2",
       title: "Gestion et management des entreprises",
+      title_ar: "تسيير وإدارة المؤسسات",
+      title_en: "Business Management & Leadership",
       category: "Management",
       duration: "3 jours",
-      desc: "Piloter son activité au quotidien : organisation, prise de décision, gestion des priorités et animation d'équipe pour les dirigeants et cadres."
+      duration_ar: "3 أيام",
+      duration_en: "3 days",
+      desc: "Piloter son activité au quotidien : organisation, prise de décision, gestion des priorités et animation d'équipe pour les dirigeants et cadres.",
+      desc_ar: "قيادة نشاطكم يوميًا: التنظيم، اتخاذ القرار، تسيير الأولويات وتنشيط الفرق، للمسيّرين والإطارات.",
+      desc_en: "Run your business day to day: organisation, decision-making, priority management and team leadership for executives and managers."
     },
     {
       key: "form.f3",
       title: "Comptabilité et fiscalité",
+      title_ar: "المحاسبة والجباية",
+      title_en: "Accounting & Taxation",
       category: "Finance & Gestion",
       duration: "3 jours",
-      desc: "Les fondamentaux de la comptabilité et les obligations fiscales des entreprises algériennes : organisation comptable, déclarations et conformité."
+      duration_ar: "3 أيام",
+      duration_en: "3 days",
+      desc: "Les fondamentaux de la comptabilité et les obligations fiscales des entreprises algériennes : organisation comptable, déclarations et conformité.",
+      desc_ar: "أساسيات المحاسبة والالتزامات الضريبية للمؤسسات الجزائرية: التنظيم المحاسبي، التصريحات والمطابقة.",
+      desc_en: "Accounting fundamentals and the tax obligations of Algerian companies: accounting organisation, filings and compliance."
     },
     {
       key: "form.f4",
       title: "Marketing digital et communication",
+      title_ar: "التسويق الرقمي والاتصال",
+      title_en: "Digital Marketing & Communication",
       category: "Marketing & Communication",
       duration: "2 jours",
-      desc: "Développer la visibilité de son entreprise : réseaux sociaux, contenu, publicité en ligne et outils de mesure pour des campagnes efficaces."
+      duration_ar: "يومان",
+      duration_en: "2 days",
+      desc: "Développer la visibilité de son entreprise : réseaux sociaux, contenu, publicité en ligne et outils de mesure pour des campagnes efficaces.",
+      desc_ar: "تطوير ظهور المؤسسة: شبكات التواصل الاجتماعي، المحتوى، الإشهار عبر الإنترنت وأدوات القياس لحملات فعّالة.",
+      desc_en: "Grow your company's visibility: social media, content, online advertising and measurement tools for effective campaigns."
     },
     {
       key: "form.f5",
       title: "Ressources humaines",
+      title_ar: "الموارد البشرية",
+      title_en: "Human Resources",
       category: "Management",
       duration: "2 jours",
-      desc: "Recrutement, gestion administrative du personnel et développement des compétences : les pratiques RH essentielles des PME."
+      duration_ar: "يومان",
+      duration_en: "2 days",
+      desc: "Recrutement, gestion administrative du personnel et développement des compétences : les pratiques RH essentielles des PME.",
+      desc_ar: "التوظيف، التسيير الإداري للموظفين وتطوير المهارات: الممارسات الأساسية للموارد البشرية في المؤسسات الصغيرة والمتوسطة.",
+      desc_en: "Recruitment, personnel administration and skills development: the essential HR practices for SMEs."
     },
     {
       key: "form.f6",
       title: "Hygiène, sécurité et normes HACCP",
+      title_ar: "النظافة والأمن الغذائي ومعايير HACCP",
+      title_en: "Hygiene, Safety & HACCP Standards",
       category: "Qualité & Sécurité",
       duration: "2 jours",
-      desc: "Maîtriser les règles d'hygiène et de sécurité alimentaire et la démarche HACCP, indispensable pour les métiers de l'agroalimentaire et de la restauration."
+      duration_ar: "يومان",
+      duration_en: "2 days",
+      desc: "Maîtriser les règles d'hygiène et de sécurité alimentaire et la démarche HACCP, indispensable pour les métiers de l'agroalimentaire et de la restauration.",
+      desc_ar: "التحكم في قواعد النظافة والأمن الغذائي ومنهجية HACCP، وهي ضرورية لمهن الصناعة الغذائية والمطاعم.",
+      desc_en: "Master food hygiene and safety rules and the HACCP approach, essential for food processing and catering businesses."
     },
     {
       key: "form.f7",
       title: "Commerce, négociation et techniques de vente",
+      title_ar: "التجارة والتفاوض وتقنيات البيع",
+      title_en: "Trade, Negotiation & Sales Techniques",
       category: "Commerce & Vente",
       duration: "2 jours",
-      desc: "Prospecter, négocier et conclure : les techniques de vente qui améliorent durablement la performance commerciale de vos équipes."
+      duration_ar: "يومان",
+      duration_en: "2 days",
+      desc: "Prospecter, négocier et conclure : les techniques de vente qui améliorent durablement la performance commerciale de vos équipes.",
+      desc_ar: "الاستكشاف والتفاوض والإبرام: تقنيات بيع تحسّن أداء فرقكم التجاري بشكل مستدام.",
+      desc_en: "Prospect, negotiate and close: sales techniques that durably improve your teams' commercial performance."
     },
     {
       key: "form.f8",
       title: "Import et export",
+      title_ar: "الاستيراد والتصدير",
+      title_en: "Import & Export",
       category: "Commerce International",
       duration: "3 jours",
-      desc: "Les procédures du commerce extérieur : documentation, certificat d'origine, paiement et logistique pour développer vos échanges internationaux."
+      duration_ar: "3 أيام",
+      duration_en: "3 days",
+      desc: "Les procédures du commerce extérieur : documentation, certificat d'origine, paiement et logistique pour développer vos échanges internationaux.",
+      desc_ar: "إجراءات التجارة الخارجية: الوثائق، شهادة المنشأ، الدفع واللوجستيك لتطوير مبادلاتكم الدولية.",
+      desc_en: "Foreign trade procedures: documentation, certificates of origin, payment and logistics to develop your international trade."
     },
     {
       key: "form.f9",
       title: "Business English",
+      title_ar: "الإنجليزية للأعمال",
+      title_en: "Business English",
       category: "Langues",
       duration: "4 jours",
-      desc: "L'anglais des affaires : réunions, présentations, correspondance commerciale et vocabulaire professionnel pour vos échanges internationaux."
+      duration_ar: "4 أيام",
+      duration_en: "4 days",
+      desc: "L'anglais des affaires : réunions, présentations, correspondance commerciale et vocabulaire professionnel pour vos échanges internationaux.",
+      desc_ar: "إنجليزية الأعمال: الاجتماعات والعروض والمراسلات التجارية والمفردات المهنية لمبادلاتكم الدولية.",
+      desc_en: "Business English: meetings, presentations, commercial correspondence and professional vocabulary for your international exchanges."
     }
   ],
 
   news: [
     {
       tag: "Business Connect · B2B",
+      tag_ar: "Business Connect · B2B",
+      tag_en: "Business Connect · B2B",
       title: "Lancement du programme Business Connect & Rencontres B2B",
+      title_ar: "إطلاق برنامج Business Connect ولقاءات B2B",
+      title_en: "Launch of the Business Connect & B2B Meetings programme",
       excerpt: "La CCI Mitidja-Blida connecte les entreprises qui ont des besoins avec celles qui ont les solutions : grandes entreprises, PME, startups et industriels, pour favoriser les contrats locaux.",
+      excerpt_ar: "تربط CCI Mitidja-Blida المؤسسات ذات الحاجات بالمؤسسات ذات الحلول: مؤسسات كبيرة ومؤسسات صغيرة ومتوسطة وشركات ناشئة وصناعيون، لتعزيز العقود المحلية.",
+      excerpt_en: "CCI Mitidja-Blida connects companies with needs to those with solutions: large companies, SMEs, startups and industrialists, to promote local contracts.",
       link: "pages/missions.html#engagements",
-      linkLabel: "Découvrir nos engagements"
+      linkLabel: "Découvrir nos engagements",
+      linkLabel_ar: "اكتشفوا التزاماتنا",
+      linkLabel_en: "Discover our commitments"
     },
     {
       tag: "Formations professionnelles",
+      tag_ar: "التكوينات المهنية",
+      tag_en: "Professional training",
       title: "Cycles de formations : IA, management, fiscalité & HACCP",
+      title_ar: "دورات تكوينية: الذكاء الاصطناعي، التسيير، الجباية وHACCP",
+      title_en: "Training cycles: AI, management, taxation & HACCP",
       excerpt: "Développez vos compétences avec nos experts qualifiés : intelligence artificielle, gestion d'entreprise, comptabilité, marketing digital, RH, HACCP et techniques de vente.",
+      excerpt_ar: "طوّروا مهاراتكم مع خبرائنا المؤهلين: الذكاء الاصطناعي، تسيير المؤسسات، المحاسبة، التسويق الرقمي، الموارد البشرية، HACCP وتقنيات البيع.",
+      excerpt_en: "Develop your skills with our qualified experts: artificial intelligence, business management, accounting, digital marketing, HR, HACCP and sales techniques.",
       link: "pages/missions.html#formations",
-      linkLabel: "Voir le catalogue"
+      linkLabel: "Voir le catalogue",
+      linkLabel_ar: "الاطلاع على القائمة",
+      linkLabel_en: "See the catalogue"
     },
     {
       tag: "Adhésion",
+      tag_ar: "الانخراط",
+      tag_en: "Membership",
       title: "Campagne d'adhésion annuelle à la CCI Mitidja-Blida",
+      title_ar: "حملة الانخراط السنوي في CCI Mitidja-Blida",
+      title_en: "Annual membership campaign at CCI Mitidja-Blida",
       excerpt: "Adhérez dès aujourd'hui (1 000 DA personne physique / 3 000 DA personne morale) et bénéficiez de nos 9 avantages exclusifs et de l'accompagnement institutionnel de la Chambre.",
+      excerpt_ar: "انضمّوا اليوم (1 000 دج للشخص الطبيعي / 3 000 دج للشخص المعنوي) واستفيدوا من مزايانا التسع الحصرية ومن المرافقة المؤسساتية للغرفة.",
+      excerpt_en: "Join today (DZD 1,000 for individuals / DZD 3,000 for legal entities) and benefit from our 9 exclusive benefits and the Chamber's institutional support.",
       link: "pages/adhesion.html",
-      linkLabel: "Voir les tarifs & le dossier"
+      linkLabel: "Voir les tarifs & le dossier",
+      linkLabel_ar: "الاطلاع على التعريفات والملف",
+      linkLabel_en: "See fees & file"
     },
     {
       tag: "Visites d'entreprises",
+      tag_ar: "زيارات المؤسسات",
+      tag_en: "Company visits",
       title: "À la découverte des réussites économiques de la Mitidja",
-      excerpt: "Partager les bonnes pratiques, créer des collaborations industrielles et commerciales : nos visites d'entreprises mettent en valeur le tissu économique local."
+      title_ar: "اكتشاف النجاحات الاقتصادية لميتيجة",
+      title_en: "Discovering the Mitidja's economic successes",
+      excerpt: "Partager les bonnes pratiques, créer des collaborations industrielles et commerciales : nos visites d'entreprises mettent en valeur le tissu économique local.",
+      excerpt_ar: "تبادل الممارسات الحسنة وخلق تعاونات صناعية وتجارية: تبرز زيارات مؤسساتنا قوة النسيج الاقتصادي المحلي.",
+      excerpt_en: "Sharing good practices, creating industrial and commercial collaborations: our company visits showcase the local economic fabric."
     },
     {
       tag: "Business Challenges",
+      tag_ar: "Business Challenges",
+      tag_en: "Business Challenges",
       title: "Un défi concret ? Proposez-le à notre réseau",
-      excerpt: "Les entreprises présentent un défi concret, les adhérents apportent leurs idées et solutions, et la Chambre assure le suivi des mises en relation."
+      title_ar: "تحدٍّ ملموس؟ اعرضوه على شبكتنا",
+      title_en: "A concrete challenge? Present it to our network",
+      excerpt: "Les entreprises présentent un défi concret, les adhérents apportent leurs idées et solutions, et la Chambre assure le suivi des mises en relation.",
+      excerpt_ar: "تعرض المؤسسات تحدّيًا ملموسًا، ويقدّم المنخرطون أفكارهم وحلولهم، وتضمن الغرفة متابعة عمليات الربط.",
+      excerpt_en: "Companies present a concrete challenge, members bring their ideas and solutions, and the Chamber follows up on the introductions."
     },
     {
       tag: "Conseil des Entreprises",
+      tag_ar: "مجلس المؤسسات",
+      tag_en: "Business Council",
       title: "La voix des entreprises de Blida auprès des autorités",
-      excerpt: "La Chambre recueille vos préoccupations, les analyse et les porte auprès des instances compétentes pour défendre les intérêts des opérateurs économiques."
+      title_ar: "صوت مؤسسات البليدة لدى السلطات",
+      title_en: "The voice of Blida's businesses before the authorities",
+      excerpt: "La Chambre recueille vos préoccupations, les analyse et les porte auprès des instances compétentes pour défendre les intérêts des opérateurs économiques.",
+      excerpt_ar: "تجمع الغرفة انشغالاتكم وتحللها وتحملها إلى الهيئات المختصة للدفاع عن مصالح المتعاملين الاقتصاديين.",
+      excerpt_en: "The Chamber gathers your concerns, analyses them and raises them with the competent authorities to defend economic operators' interests."
     }
   ]
 };

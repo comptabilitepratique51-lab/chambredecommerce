@@ -17,6 +17,15 @@ Site web officiel de la **Chambre de Commerce et d'Industrie Mitidja-Blida (CCI 
 | `pages/contact.html` | Coordonnées, carte de Blida et formulaire de contact (pré-sujet via `?sujet=…`) |
 | `404.html` | Page d'erreur personnalisée |
 
+## Site trilingue — Français / العربية / English 🇩🇿🇫🇷🇬🇧
+
+Le site est disponible en **3 langues** : français (par défaut), arabe et anglais.
+
+- **Sélecteur de langue** FR / العربية / EN dans la barre supérieure (sur toutes les pages) ; le choix est mémorisé dans le navigateur et peut aussi être forcé par l'URL (`?lang=ar`, `?lang=en`, `?lang=fr`). Sans choix explicite, la langue du navigateur est détectée automatiquement.
+- **Version arabe** : traduction complète en arabe moderne et mise en page **RTL** (droite à gauche) avec les polices Noto Kufi Arabic / Noto Naskh Arabic.
+- **Traductions** : le dictionnaire se trouve dans `assets/js/i18n.js` (les clés sont les textes français d'origine). Les formations et actualités traduisent leurs champs `*_ar` / `*_en` dans `assets/js/data.js`.
+- **Pour ajouter/modifier un texte** : écrivez le texte en français dans le HTML, puis ajoutez l'entrée correspondante (ar + en) dans `assets/js/i18n.js`. Les messages générés en JavaScript (toasts, validations) passent par les clés `ui` du même fichier.
+
 ## Les 5 missions / engagements mis en avant
 
 1. **Business Connect** — connecter les entreprises qui ont des besoins avec celles qui ont les solutions.
@@ -45,8 +54,9 @@ pages/
   contact.html              Contact & carte
 assets/
   css/style.css             Design system (vert institutionnel, doré, crème)
-  js/data.js                Données modifiables : formations & actualités
-  js/main.js                Navigation, diaporama, filtres, formulaires…
+  js/data.js                Données modifiables : formations & actualités (FR/AR/EN)
+  js/i18n.js                Dictionnaire de traduction FR → AR / EN
+  js/main.js                Navigation, diaporama, filtres, formulaires, langues…
   images/                   Photos (Atlas blidéen, rencontre B2B), favicon
 404.html
 ```

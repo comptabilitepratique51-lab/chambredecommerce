@@ -5,23 +5,65 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page introuvable — CCI Mitidja-Blida</title>
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Noto+Kufi+Arabic:wght@600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#f8f6ef;color:#152620;display:grid;place-items:center;min-height:100vh;text-align:center;padding:2rem}
+    body.ar{font-family:"Noto Naskh Arabic",system-ui,sans-serif}
     .card{background:#fff;border:1px solid #dfe7df;border-radius:18px;padding:3rem 2.4rem;max-width:520px;box-shadow:0 18px 45px rgba(4,51,31,.10)}
-    .code{font-size:4.5rem;font-weight:900;color:#075e37;line-height:1;margin:0}
+    .code{font-size:4.5rem;font-weight:900;color:#075e37;line-height:1;margin:0;font-family:Archivo,system-ui,sans-serif}
     h1{font-size:1.5rem;margin:.8rem 0 .6rem}
-    p{color:#5c6d64;line-height:1.6}
+    p{color:#5c6d64;line-height:1.7}
     a.btn{display:inline-block;margin-top:1.4rem;background:#c9a227;color:#1c1602;font-weight:700;text-decoration:none;padding:.85rem 1.6rem;border-radius:999px}
     a.link{display:inline-block;margin-top:1rem;color:#075e37;font-weight:600}
+    .langs{display:flex;gap:.4rem;justify-content:center;margin-bottom:1.6rem}
+    .langs button{border:1px solid #dfe7df;background:#fff;color:#075e37;font-weight:700;padding:.4rem .9rem;border-radius:999px;cursor:pointer;font-family:inherit}
+    .langs button.is-active{background:#075e37;color:#fff;border-color:#075e37}
   </style>
 </head>
 <body>
   <div class="card">
+    <div class="langs" role="group" aria-label="Language / اللغة / Langue">
+      <button type="button" data-lang="fr">FR</button>
+      <button type="button" data-lang="ar">العربية</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
     <p class="code">404</p>
-    <h1>Page introuvable</h1>
-    <p>La page que vous cherchez n'existe pas ou a été déplacée. Retournez à l'accueil de la Chambre de Commerce et d'Industrie Mitidja-Blida pour retrouver nos missions, services et formations.</p>
-    <a class="btn" href="/index.html">Retour à l'accueil</a><br>
-    <a class="link" href="/pages/contact.html">Nous contacter</a>
+    <h1 id="t-title">Page introuvable</h1>
+    <p id="t-text">La page que vous cherchez n'existe pas ou a été déplacée. Retournez à l'accueil de la Chambre de Commerce et d'Industrie Mitidja-Blida pour retrouver nos missions, services et formations.</p>
+    <a class="btn" id="t-home" href="/index.html">Retour à l'accueil</a><br>
+    <a class="link" id="t-contact" href="/pages/contact.html">Nous contacter</a>
   </div>
+  <script>
+    var L = {
+      fr: { lang: "fr", title: "Page introuvable — CCI Mitidja-Blida", h: "Page introuvable", text: "La page que vous cherchez n'existe pas ou a été déplacée. Retournez à l'accueil de la Chambre de Commerce et d'Industrie Mitidja-Blida pour retrouver nos missions, services et formations.", home: "Retour à l'accueil", contact: "Nous contacter" },
+      ar: { lang: "ar", title: "الصفحة غير موجودة — CCI Mitidja-Blida", h: "الصفحة غير موجودة", text: "الصفحة التي تبحثون عنها غير موجودة أو نُقلت. عودوا إلى الصفحة الرئيسية لغرفة التجارة والصناعة ميتيجة-البليدة لاكتشاف مهامنا وخدماتنا وتكويناتنا.", home: "العودة إلى الرئيسية", contact: "اتصلوا بنا" },
+      en: { lang: "en", title: "Page not found — CCI Mitidja-Blida", h: "Page not found", text: "The page you are looking for does not exist or has been moved. Return to the home page of the Mitidja-Blida Chamber of Commerce and Industry to find our missions, services and training.", home: "Back to home", contact: "Contact us" }
+    };
+    var params = new URLSearchParams(window.location.search);
+    var q = params.get("lang");
+    var saved = null;
+    try { saved = localStorage.getItem("cci_lang"); } catch (e) {}
+    var lang = (q === "ar" || q === "en" || q === "fr") ? q : (saved === "ar" || saved === "en" || saved === "fr") ? saved : "fr";
+    var d = L[lang];
+    document.documentElement.lang = d.lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.body.classList.toggle("ar", lang === "ar");
+    document.title = d.title;
+    document.getElementById("t-title").textContent = d.h;
+    document.getElementById("t-text").textContent = d.text;
+    document.getElementById("t-home").textContent = d.home;
+    document.getElementById("t-contact").textContent = d.contact;
+    document.querySelectorAll("[data-lang]").forEach(function (b) {
+      if (b.getAttribute("data-lang") === lang) b.classList.add("is-active");
+      b.addEventListener("click", function () {
+        try { localStorage.setItem("cci_lang", b.getAttribute("data-lang")); } catch (e) {}
+        var u = new URL(window.location.href);
+        u.searchParams.set("lang", b.getAttribute("data-lang"));
+        window.location.href = u.toString();
+      });
+    });
+  </script>
 </body>
 </html>

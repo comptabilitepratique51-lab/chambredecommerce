@@ -8,6 +8,39 @@
   var DATA = window.CCI_DATA || { formations: [], news: [] };
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------------- Langues FR / AR / EN ---------------- */
+  var I18N = window.CCI_I18N || { ar: {}, en: {}, ui: {}, cats: {}, titles: {} };
+  function getLang() {
+    var params = new URLSearchParams(window.location.search);
+    var q = params.get("lang");
+    if (q === "ar" || q === "en" || q === "fr") return q;
+    try {
+      var saved = localStorage.getItem("cci_lang");
+      if (saved === "ar" || saved === "en" || saved === "fr") return saved;
+    } catch (e) { /* stockage indisponible */ }
+    var nav = (navigator.language || "fr").slice(0, 2).toLowerCase();
+    return nav === "ar" || nav === "en" ? nav : "fr";
+  }
+  var LANG = getLang();
+  function tUI(key, fallback) {
+    var pack = I18N.ui && I18N.ui[LANG];
+    return pack && pack[key] ? pack[key] : fallback;
+  }
+  function locField(obj, base) {
+    if (!obj) return "";
+    var v = obj[base + "_" + LANG];
+    return v !== undefined && LANG !== "fr" ? v : obj[base];
+  }
+  function locCat(catFr) {
+    var pack = I18N.cats && I18N.cats[catFr];
+    return pack && pack[LANG] ? pack[LANG] : catFr;
+  }
+  function pageKey() {
+    var file = window.location.pathname.split("/").pop().replace(".html", "");
+    if (file === "" || file === "index") return "home";
+    return file;
+  }
+
   /* ---------------- Icônes SVG (trait) ---------------- */
   var I = {
     phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
@@ -76,6 +109,11 @@
             '<a href="tel:+213661613205">Mob : 0661 61 32 05</a>' +
             '<a href="mailto:ccimitidja.20@gmail.com">' + I.mail + " ccimitidja.20@gmail.com</a>" +
           "</div>" +
+          '<div class="lang-switch" role="group" aria-label="Language / اللغة / Langue">' +
+            [["fr", "FR"], ["ar", "العربية"], ["en", "EN"]].map(function (b) {
+              return '<button type="button" class="lang-btn' + (LANG === b[0] ? " is-active" : "") + '" data-set-lang="' + b[0] + '"' + (LANG === b[0] ? ' aria-pressed="true"' : "") + ">" + b[1] + "</button>";
+            }).join("") +
+          "</div>" +
           '<div class="topbar-social">' +
             '<a href="https://www.facebook.com/share/p/1DQ5W6xifT/" target="_blank" rel="noopener" aria-label="Facebook">' + I.facebook + "</a>" +
             '<a href="' + BASE + 'pages/contact.html" aria-label="LinkedIn">' + I.linkedin + "</a>" +
@@ -140,7 +178,7 @@
             "</ul></div>" +
           "</div>" +
           '<div class="footer-bottom">' +
-            "<span>&copy; " + new Date().getFullYear() + " CCI Mitidja-Blida — Chambre de Commerce et d&rsquo;Industrie de Blida. Tous droits réservés.</span>" +
+            "<span>&copy; " + new Date().getFullYear() + " <span>CCI Mitidja-Blida — Chambre de Commerce et d&rsquo;Industrie de Blida. Tous droits réservés.</span></span>" +
             "<span>Chambre de wilaya relevant de la CACI, sous la tutelle du Ministère chargé du commerce.</span>" +
           "</div>" +
         "</div></footer>";
@@ -187,7 +225,7 @@
       if (!dotsWrap) return;
       var d = document.createElement("button");
       d.className = "hero-dot" + (i === 0 ? " is-active" : "");
-      d.setAttribute("aria-label", "Aller à la diapositive " + (i + 1));
+      d.setAttribute("aria-label", (LANG === "ar" ? "الانتقال إلى الشريحة " : LANG === "en" ? "Go to slide " : "Aller à la diapositive ") + (i + 1));
       d.addEventListener("click", function () { go(i); restart(); });
       dotsWrap.appendChild(d);
     });
@@ -258,13 +296,13 @@
   /* ---------------- Formations ---------------- */
   function formationCard(f) {
     var metas = "";
-    if (f.duration) metas += '<span class="meta-pill">' + I.duration + " " + f.duration + "</span>";
-    if (f.schedule) metas += '<span class="meta-pill">' + I.calendar + " " + f.schedule + "</span>";
-    if (f.location) metas += '<span class="meta-pill">' + I.pin + " " + f.location + "</span>";
+    if (locField(f, "duration")) metas += '<span class="meta-pill">' + I.duration + " " + locField(f, "duration") + "</span>";
+    if (locField(f, "schedule")) metas += '<span class="meta-pill">' + I.calendar + " " + locField(f, "schedule") + "</span>";
+    if (locField(f, "location")) metas += '<span class="meta-pill">' + I.pin + " " + locField(f, "location") + "</span>";
     return '<article class="formation-card reveal visible" data-category="' + f.category + '">' +
-      '<div class="formation-cat">' + f.category + "</div>" +
-      "<h3>" + f.title + "</h3>" +
-      "<p>" + f.desc + "</p>" +
+      '<div class="formation-cat">' + locCat(f.category) + "</div>" +
+      "<h3>" + locField(f, "title") + "</h3>" +
+      "<p>" + locField(f, "desc") + "</p>" +
       (metas ? '<div class="formation-meta">' + metas + "</div>" : '<div class="formation-meta"></div>') +
       '<a class="btn btn-green btn-sm" href="' + BASE + "pages/inscription.html?formation_key=" + encodeURIComponent(f.key) + '">S&rsquo;inscrire ' + I.arrow + "</a>" +
       "</article>";
@@ -284,7 +322,7 @@
       filterBar.innerHTML =
         '<button type="button" class="filter-btn is-active" data-filter="all">Toutes les formations</button>' +
         cats.map(function (c) {
-          return '<button type="button" class="filter-btn" data-filter="' + c + '">' + c + "</button>";
+          return '<button type="button" class="filter-btn" data-filter="' + c + '">' + locCat(c) + "</button>";
         }).join("");
       filterBar.addEventListener("click", function (e) {
         var btn = e.target.closest(".filter-btn");
@@ -308,11 +346,11 @@
     var items = limit > 0 ? DATA.news.slice(0, limit) : DATA.news;
     grid.innerHTML = items.map(function (n, idx) {
       var link = n.link
-        ? '<a class="more" href="' + BASE + n.link + '">' + (n.linkLabel || "En savoir plus") + " " + I.arrow + "</a>"
+        ? '<a class="more" href="' + BASE + n.link + '">' + (locField(n, "linkLabel") || "En savoir plus") + " " + I.arrow + "</a>"
         : '<a class="more" href="' + BASE + 'pages/contact.html">Participer / échanger</a>';
       return '<article class="news-card reveal visible">' +
-        '<div class="news-thumb"><span class="tag">' + n.tag + "</span></div>" +
-        '<div class="news-body"><h3>' + n.title + "</h3><p>" + n.excerpt + "</p>" + link + "</div>" +
+        '<div class="news-thumb"><span class="tag">' + locField(n, "tag") + "</span></div>" +
+        '<div class="news-body"><h3>' + locField(n, "title") + "</h3><p>" + locField(n, "excerpt") + "</p>" + link + "</div>" +
         "</article>";
     }).join("");
   }
@@ -342,9 +380,12 @@
         boxes.forEach(function (b) { if (b.checked) checked++; });
         var pct = boxes.length ? Math.round((checked / boxes.length) * 100) : 0;
         if (fill) fill.style.width = pct + "%";
-        if (text) text.textContent = checked + " / " + boxes.length + " éléments prêts (" + pct + " %)";
+        if (text) {
+          text.textContent = tUI("checklistProgress", "{checked} / {total} éléments prêts ({pct} %)")
+            .replace("{checked}", checked).replace("{total}", boxes.length).replace("{pct}", pct);
+        }
         if (checked === boxes.length && boxes.length > 0) {
-          toast("Dossier complet : vous pouvez vous présenter au siège de la CCI Mitidja-Blida.");
+          toast(tUI("toastChecklistDone", "Dossier complet : vous pouvez vous présenter au siège de la CCI Mitidja-Blida."));
         }
       }
       boxes.forEach(function (b) { b.addEventListener("change", update); });
@@ -396,7 +437,7 @@
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         if (!validateForm(form)) {
-          toast("Merci de vérifier les champs signalés en rouge.");
+          toast(tUI("toastInvalid", "Merci de vérifier les champs signalés en rouge."));
           return;
         }
         var data = {};
@@ -419,9 +460,14 @@
           if (refEl) refEl.textContent = "Référence : " + ref;
           var mailBtn = success.querySelector(".mail-send");
           if (mailBtn) {
+            var formationSelectEl = document.getElementById("f-formation");
+            var formationLabel = formationSelectEl && formationSelectEl.selectedIndex >= 0
+              ? formationSelectEl.options[formationSelectEl.selectedIndex].text
+              : (data.formation || "");
+            var subjectBase = tUI(cfg.uiKey, cfg.subjectPrefix);
             var subject = data.sujet
-              ? cfg.subjectPrefix + " — " + data.sujet + " (" + ref + ")"
-              : cfg.subjectPrefix + " — " + (data.formation || "") + " (" + ref + ")";
+              ? subjectBase + " — " + data.sujet + " (" + ref + ")"
+              : subjectBase + " — " + formationLabel + " (" + ref + ")";
             mailBtn.href = "mailto:ccimitidja.20@gmail.com?subject=" +
               encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n") + "\n\nRéférence : " + ref);
           }
@@ -454,36 +500,104 @@
     var formationSelect = document.getElementById("f-formation");
     if (formationSelect && DATA.formations.length) {
       formationSelect.innerHTML = DATA.formations.map(function (f) {
-        return '<option value="' + f.title + '" data-key="' + f.key + '">' + f.title + "</option>";
+        return '<option value="' + f.key + '">' + locField(f, "title") + "</option>";
       }).join("");
       if (fKey) {
         DATA.formations.forEach(function (f) {
-          if (f.key === fKey) formationSelect.value = f.title;
+          if (f.key === fKey) formationSelect.value = f.key;
         });
       }
       var detail = document.getElementById("formation-detail");
       function renderDetail() {
         if (!detail) return;
-        var f = DATA.formations.filter(function (x) { return x.title === formationSelect.value; })[0];
+        var f = DATA.formations.filter(function (x) { return x.key === formationSelect.value; })[0];
         if (!f) { detail.innerHTML = ""; return; }
         var extra = "";
-        if (f.audience) {
-          extra += "<h4>Public ciblé</h4><ul>" + f.audience.map(function (a) { return "<li>" + a + "</li>"; }).join("") + "</ul>";
+        var audience = locField(f, "audience");
+        if (audience) {
+          extra += "<h4>Public ciblé</h4><ul>" + audience.map(function (a) { return "<li>" + a + "</li>"; }).join("") + "</ul>";
         }
         detail.innerHTML =
-          '<div class="formation-cat">' + f.category + "</div>" +
-          "<h3>" + f.title + (f.titleAr ? ' <span style="color:var(--green-700);font-size:.72em;font-weight:600">' + f.titleAr + "</span>" : "") + "</h3>" +
-          "<p>" + f.desc + "</p>" +
+          '<div class="formation-cat">' + locCat(f.category) + "</div>" +
+          "<h3>" + locField(f, "title") + (f.titleAr && LANG !== "ar" ? ' <span style="color:var(--green-700);font-size:.72em;font-weight:600">' + f.titleAr + "</span>" : "") + "</h3>" +
+          "<p>" + locField(f, "desc") + "</p>" +
           '<div class="formation-meta">' +
-            (f.duration ? '<span class="meta-pill">' + I.duration + " " + f.duration + "</span>" : "") +
-            (f.schedule ? '<span class="meta-pill">' + I.calendar + " " + f.schedule + "</span>" : "") +
-            (f.location ? '<span class="meta-pill">' + I.pin + " " + f.location + "</span>" : "") +
+            (locField(f, "duration") ? '<span class="meta-pill">' + I.duration + " " + locField(f, "duration") + "</span>" : "") +
+            (locField(f, "schedule") ? '<span class="meta-pill">' + I.calendar + " " + locField(f, "schedule") + "</span>" : "") +
+            (locField(f, "location") ? '<span class="meta-pill">' + I.pin + " " + locField(f, "location") + "</span>" : "") +
           "</div>" + extra;
       }
       formationSelect.addEventListener("change", renderDetail);
       renderDetail();
     }
   }
+
+  /* ---------------- Traduction de la page (AR / EN) ---------------- */
+  function applyTranslations() {
+    var root = document.documentElement;
+    root.setAttribute("lang", LANG);
+    root.setAttribute("dir", LANG === "ar" ? "rtl" : "ltr");
+    if (LANG === "fr") return;
+    var dict = I18N[LANG] || {};
+    function normKey(s) {
+      return s.replace(/\s+/g, " ").trim().replace(/[’‘]/g, "'");
+    }
+    function lookup(key) {
+      if (Object.prototype.hasOwnProperty.call(dict, key)) return dict[key];
+      var nk = normKey(key);
+      return Object.prototype.hasOwnProperty.call(dict, nk) ? dict[nk] : undefined;
+    }
+
+    var titles = I18N.titles && I18N.titles[LANG];
+    if (titles && titles[pageKey()]) document.title = titles[pageKey()];
+
+    document.querySelectorAll('meta[name="description"], meta[property="og:title"], meta[property="og:description"]').forEach(function (m) {
+      if (!m.getAttribute("data-fr")) m.setAttribute("data-fr", m.getAttribute("content") || "");
+      var fr = m.getAttribute("data-fr").replace(/\s+/g, " ").trim();
+      var translatedFr = lookup(fr);
+      if (translatedFr) m.setAttribute("content", translatedFr);
+    });
+
+    function shouldSkip(node) {
+      var el = node.parentElement;
+      if (!el) return true;
+      return !!el.closest("script, style, textarea, .lang-switch, [data-no-i18n]");
+    }
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var nodes = [], cur;
+    while ((cur = walker.nextNode())) { if (!shouldSkip(cur)) nodes.push(cur); }
+    nodes.forEach(function (node) {
+      var raw = node.nodeValue || "";
+      var key = raw.replace(/\s+/g, " ").trim();
+      var translatedText = key ? lookup(key) : undefined;
+      if (translatedText !== undefined) {
+        var m = raw.match(/^(\s*)([\s\S]*?)(\s*)$/);
+        node.nodeValue = m[1] + translatedText + m[3];
+      }
+    });
+
+    document.querySelectorAll("[placeholder],[alt],[title],[aria-label]").forEach(function (el) {
+      if (el.closest && el.closest(".lang-switch, [data-no-i18n]")) return;
+      ["placeholder", "alt", "title", "aria-label"].forEach(function (attr) {
+        var v = el.getAttribute(attr);
+        if (!v) return;
+        var key = v.replace(/\s+/g, " ").trim();
+        var translatedAttr = lookup(key);
+        if (translatedAttr !== undefined) el.setAttribute(attr, translatedAttr);
+      });
+    });
+  }
+
+  /* Sélecteur de langue (FR / العربية / EN) */
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-set-lang]") : null;
+    if (!btn) return;
+    var lang = btn.getAttribute("data-set-lang");
+    try { localStorage.setItem("cci_lang", lang); } catch (err) { /* ignore */ }
+    var url = new URL(window.location.href);
+    url.searchParams.set("lang", lang);
+    window.location.href = url.toString();
+  });
 
   /* ---------------- Démarrage ---------------- */
   injectChrome();
@@ -495,4 +609,5 @@
   initChecklists();
   initForms();
   initToTop();
+  applyTranslations();
 })();
