@@ -1,0 +1,12 @@
+# Fichiers système / éditeurs
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Dépendances locales éventuelles (le site n'a pas de build)
+node_modules/
+
+# Sauvegardes
+*~
+*.bak

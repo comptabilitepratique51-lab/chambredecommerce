@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscription aux formations — CCI Mitidja-Blida</title>
+  <meta name="description" content="Inscrivez-vous aux formations professionnelles de la CCI Mitidja-Blida : Excel Avancé (15-17 novembre 2026, Université Blida 1), IA, management, fiscalité, HACCP, marketing digital et plus.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div id="site-header-root"></div>
+  <noscript><nav style="padding:1rem;text-align:center"><a href="../index.html">Accueil</a> · <a href="missions.html#formations">Formations</a> · <a href="contact.html">Contact</a></nav></noscript>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span class="sep">›</span><a href="missions.html#formations">Formations</a><span class="sep">›</span><span>Inscription</span></nav>
+        <h1>Formulaire d'inscription à la formation</h1>
+        <p>Investissez dans vos compétences, boostez votre performance ! Choisissez votre formation puis complétez le formulaire : votre demande est préparée et envoyée à nos services.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2" style="align-items:start">
+        <!-- Détail de la formation sélectionnée (rempli en JS) -->
+        <div class="reveal">
+          <div id="formation-detail" class="form-card" style="box-shadow:none"></div>
+          <div class="institution-note">Vous souhaitez inscrire plusieurs collaborateurs ou organiser une formation sur mesure ? Indiquez-le dans le champ « Besoins particuliers » du formulaire, ou <a href="contact.html?sujet=formation">demandez le programme complet</a>.</div>
+          <div class="guarantees" style="grid-template-columns:1fr;margin-top:1.4rem">
+            <div class="guarantee">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg>
+              <span><strong>Des experts qualifiés</strong><span>et un accompagnement personnalisé</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulaire -->
+        <div class="reveal">
+          <form id="inscription-form" class="form-card" novalidate>
+            <h2 style="font-size:1.4rem;margin-bottom:1.6rem">Votre inscription</h2>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="f-formation">Formation souhaitée <span class="req">*</span></label>
+                <select id="f-formation" name="formation" required></select>
+                <span class="err">Veuillez choisir une formation.</span>
+              </div>
+              <div class="field">
+                <label for="f-nom">Nom complet <span class="req">*</span></label>
+                <input id="f-nom" name="nom" type="text" placeholder="Ex. : Amine Benali" required autocomplete="name">
+                <span class="err">Merci d'indiquer votre nom.</span>
+              </div>
+              <div class="field">
+                <label for="f-entreprise">Entreprise / organisme</label>
+                <input id="f-entreprise" name="entreprise" type="text" placeholder="Nom de votre entreprise">
+              </div>
+              <div class="field">
+                <label for="f-fonction">Fonction</label>
+                <input id="f-fonction" name="fonction" type="text" placeholder="Ex. : Responsable comptable">
+              </div>
+              <div class="field">
+                <label for="f-tel">Téléphone <span class="req">*</span></label>
+                <input id="f-tel" name="telephone" type="tel" placeholder="Ex. : 0661 00 00 00" required autocomplete="tel">
+                <span class="err">Merci d'indiquer un numéro de téléphone valide.</span>
+              </div>
+              <div class="field">
+                <label for="f-email">Email <span class="req">*</span></label>
+                <input id="f-email" name="email" type="email" placeholder="vous@entreprise.dz" required autocomplete="email">
+                <span class="err">Merci d'indiquer un email valide.</span>
+              </div>
+              <div class="field">
+                <label for="f-participants">Nombre de participants</label>
+                <select id="f-participants" name="participants">
+                  <option value="1">1 participant</option>
+                  <option value="2-5">2 à 5 participants</option>
+                  <option value="6-10">6 à 10 participants</option>
+                  <option value="plus">Plus de 10 (formation sur mesure)</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="f-message">Besoins particuliers / remarques</label>
+                <textarea id="f-message" name="message" placeholder="Précisez vos attentes, vos disponibilités, ou une demande de formation sur mesure…"></textarea>
+              </div>
+              <div class="field full">
+                <label class="consent"><input type="checkbox" name="consentement" required><span>J'accepte que mes informations soient transmises à la CCI Mitidja-Blida pour traiter mon inscription. <span class="req">*</span></span></label>
+                <span class="err">Votre consentement est requis.</span>
+              </div>
+            </div>
+            <p class="form-note" style="margin-top:1.4rem">Après validation, un bouton vous permettra d'envoyer votre demande pré-remplie à <strong>ccimitidja.20@gmail.com</strong>. Conservez votre référence pour le suivi.</p>
+            <button class="btn btn-green" type="submit" style="margin-top:1.4rem">Valider mon inscription
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </form>
+
+          <div id="inscription-success" class="success-box" role="status">
+            <div class="ok-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <h3>Inscription enregistrée, merci !</h3>
+            <p>Votre demande est prête. Envoyez-la à la CCI Mitidja-Blida pour la transmettre à nos services, qui reviendront vers vous pour confirmer votre place et les modalités.</p>
+            <div><span class="ref ref-value">Référence : —</span></div>
+            <div class="success-actions">
+              <a class="btn btn-gold mail-send" href="mailto:ccimitidja.20@gmail.com">Envoyer par email à la Chambre</a>
+              <a class="btn btn-outline-dark" href="missions.html#formations">Voir d'autres formations</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-root"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
