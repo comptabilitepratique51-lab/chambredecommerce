@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path d="M32 3 56 12v20c0 14-10 24-24 29C18 56 8 46 8 32V12Z" fill="#075e37"/>
+  <path d="M32 3 56 12v20c0 14-10 24-24 29Z" fill="#0a7a48"/>
+  <text x="32" y="38" font-family="Arial, sans-serif" font-size="19" font-weight="800" fill="#ffffff" text-anchor="middle">CC</text>
+  <path d="M18 44h28" stroke="#c9a227" stroke-width="3" stroke-linecap="round"/>
+</svg>
